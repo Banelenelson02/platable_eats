@@ -27,6 +27,14 @@ Plateable Eats began as a Java object oriented design exercise with menu items, 
 
 The goal was to understand the journey from domain modelling to a working web application: REST endpoints, validation, persistence, access control, automated testing and deployment. The frontend deliberately uses browser-native JavaScript instead of a framework.
 
+## Screenshots
+
+These screenshots are from the deployed desktop and mobile versions of Plateable Eats. They show the homepage, recommended dishes, mobile basket and a successful demonstration checkout.
+
+![Plateable Eats desktop and mobile screenshot gallery](docs/screenshots/plateable-eats-showcase.webp)
+
+*Desktop and mobile views, including an order confirmation. Screenshots containing personal contact or delivery details have been excluded.*
+
 ## What it does
 
 ### Customer experience
