@@ -21,6 +21,12 @@ Browse the menu, build a basket and place a demo order through a real REST API.
 > [!IMPORTANT]
 > **Portfolio demonstration, not a real restaurant service.** The checkout endpoint saves demo orders and returns an order reference. No payments are collected, and orders are not fulfilled. Please do not submit genuine customer information.
 
+## Release status and next steps
+
+The ordering and checkout demo is implemented. Table and reservation backend endpoints are present, but a complete customer reservation experience with conflict-safe booking and a staff dashboard is a planned extension, not an existing feature.
+
+[**View the completion plan and Codex instructions**](COMPLETION_PLAN.md)
+
 ## Why I built this
 
 Plateable Eats began as a Java object oriented design exercise with menu items, orders, tables and reservations held in memory. As the requirements grew, I rebuilt it as a layered Spring Boot application backed by PostgreSQL.
