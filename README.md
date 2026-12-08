@@ -62,13 +62,17 @@ These screenshots are from the deployed desktop and mobile versions of Plateable
 
 | Part | Technologies |
 | --- | --- |
-| Frontend | HTML5, CSS3, vanilla JavaScript, Fetch API |
+| Frontend | HTML5, CSS3, vanilla JavaScript, Fetch API; Axios for the optional reviews module |
 | Backend | Java 17, Spring Boot 3.3, Spring MVC |
 | Persistence | PostgreSQL (Supabase), Spring Data JPA, Hibernate |
 | Security and validation | Spring Security, BCrypt, Jakarta Bean Validation |
 | Documentation and health | SpringDoc OpenAPI, Swagger UI, Spring Boot Actuator |
 | Testing | JUnit 5, Spring Boot Test, H2, Playwright |
 | Build and deployment | Maven, Docker, GitHub Actions, Vercel Containers |
+
+## Optional customer reviews module
+
+A separate Express.js and MongoDB service adds fictional diner ratings, comments and average-rating statistics. The original Java/Spring Boot and PostgreSQL ordering system is unchanged. The review UI uses Axios. This module runs locally when configured; the existing public deployment does not yet include the reviews service. See [reviews service setup and API](reviews-service/README.md).
 
 ## Architecture
 
