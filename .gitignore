@@ -19,3 +19,9 @@ Thumbs.db
 
 # Maven wrapper (optional — keep if you want others to build without installing Maven)
 # !.mvn/wrapper/maven-wrapper.jar
+
+# Node reviews service
+node_modules/
+coverage/
+.env.*
+!.env.example

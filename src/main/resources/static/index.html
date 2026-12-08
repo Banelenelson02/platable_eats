@@ -533,6 +533,45 @@
   </div>
 </section>
 
+<section class="reviews" id="reviews" aria-labelledby="reviews-heading" hidden>
+  <div class="section-header">
+    <span class="section-tag">At Our Table</span>
+    <h2 class="section-title" id="reviews-heading">Customer Reviews</h2>
+    <p class="reviews__note">Portfolio demonstration. Use a fictional name and sample feedback only.</p>
+  </div>
+  <div class="reviews__layout">
+    <div class="reviews__panel">
+      <h3>What diners say</h3>
+      <p class="reviews__summary" id="reviews-summary">No reviews loaded.</p>
+      <p id="reviews-status" role="status" aria-live="polite"></p>
+      <button type="button" class="btn btn--ghost" id="reviews-retry" hidden>Reload reviews</button>
+      <div id="reviews-list" class="reviews__list" aria-label="Recent demo reviews"></div>
+    </div>
+    <div class="reviews__panel">
+      <h3>Share your experience</h3>
+      <p id="reviews-write-note">Connecting to the reviews service…</p>
+      <form id="reviews-form" class="reviews__form" hidden>
+        <label for="review-name">Fictional display name</label>
+        <input class="form-input" id="review-name" name="displayName" type="text" minlength="2" maxlength="40" required autocomplete="off" placeholder="Demo Diner">
+        <fieldset class="reviews__rating">
+          <legend>Rating</legend>
+          <div class="reviews__options">
+            <label><input type="radio" name="rating" value="1" required> <span aria-label="1 out of 5">1 ★</span></label>
+            <label><input type="radio" name="rating" value="2" required> <span aria-label="2 out of 5">2 ★</span></label>
+            <label><input type="radio" name="rating" value="3" required> <span aria-label="3 out of 5">3 ★</span></label>
+            <label><input type="radio" name="rating" value="4" required> <span aria-label="4 out of 5">4 ★</span></label>
+            <label><input type="radio" name="rating" value="5" required checked> <span aria-label="5 out of 5">5 ★</span></label>
+          </div>
+        </fieldset>
+        <label for="review-comment">Sample feedback</label>
+        <textarea class="form-input" id="review-comment" name="comment" rows="4" minlength="5" maxlength="500" required placeholder="Tell us about your demo experience…"></textarea>
+        <button class="btn btn--primary" type="submit" id="reviews-submit">Submit demo review</button>
+      </form>
+      <p id="reviews-submit-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
 <footer class="footer" role="contentinfo">
   <div class="footer__grid">
     <div class="footer__brand">
@@ -556,6 +595,7 @@
         <a href="#about">About</a>
         <a href="#menu">Desserts</a>
         <a href="#order">Order</a>
+        <a href="#reviews" id="reviews-footer-link" hidden>Reviews</a>
       </nav>
     </div>
 
@@ -605,5 +645,7 @@
 </div>
 
 <script src="script/script.js"></script>
+<script src="script/reviews-config.js"></script>
+<script type="module" src="script/reviews.js"></script>
 </body>
 </html>
