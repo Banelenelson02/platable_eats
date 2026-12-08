@@ -1,0 +1,70 @@
+name: Customer reviews CI
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'reviews-service/**'
+      - 'src/main/resources/static/**'
+      - '.github/workflows/reviews-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'reviews-service/**'
+      - 'src/main/resources/static/**'
+      - '.github/workflows/reviews-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reviews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand({ping:1})'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: reviews-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - run: npm test
+      - run: npm run test:integration
+        env:
+          TEST_MONGODB_URI: mongodb://127.0.0.1:27017
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Start local demo service and static frontend
+        env:
+          HOST: 127.0.0.1
+          PORT: '4001'
+          MONGODB_URI: mongodb://127.0.0.1:27017
+          MONGODB_DB_NAME: plateable_reviews_test_browser
+          FRONTEND_ORIGINS: http://127.0.0.1:8000
+          ALLOW_DEMO_WRITES: 'true'
+        run: |
+          npm start >/tmp/reviews.log 2>&1 &
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory ../src/main/resources/static >/tmp/reviews-frontend.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4001/health && curl -fsS http://127.0.0.1:8000/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/reviews.log
+          exit 1
+      - run: npm run test:browser
+      - name: Show service logs on failure
+        if: failure()
+        run: |
+          cat /tmp/reviews.log /tmp/reviews-frontend.log 2>/dev/null || true

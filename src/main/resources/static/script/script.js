@@ -49,6 +49,7 @@ const Header = {
     this.el.classList.toggle('scrolled', window.scrollY > 20);
     let current = '';
     this.sections.forEach(sec => {
+      if (sec.hidden) return;
       const top = sec.offsetTop - 120;
       if (window.scrollY >= top) current = sec.getAttribute('id');
     });
